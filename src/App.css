@@ -1,0 +1,283 @@
+html {
+  position: relative;
+  min-height: 100%;
+}
+body {
+  /* Margin bottom by footer height */
+  margin-bottom: 150px;
+}
+header {
+  background-color: #f5f5f5 !important;
+}
+a {
+  color: #00cc99;
+  text-decoration: none;
+}
+a:hover {
+  color: #00b371;
+  text-decoration: underline;
+}
+.col a:hover {
+  text-decoration: none;
+}
+.content {
+  margin-top: 10vh;
+}
+.content-inner {
+  max-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.nav-logo {
+  align-items: center;
+  display: flex;
+  margin-right: auto;
+  height: 42px;
+  width: 250px;
+  font-size: 20px;
+  font-weight: 700;
+}
+.nav-outer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 5;
+  height: 10vh;
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1000px;
+  position: relative;
+  z-index: 9;
+}
+
+@media (min-width: 850px) {
+  .nav-inner {
+    display: flex;
+    width: 100%;
+  }
+}
+@media (max-width: 1100px) {
+  .nav-inner {
+    width: 100%;
+  }
+}
+@media (max-width: 1000px) {
+  .nav-inner {
+  }
+}
+
+.label-spacing {
+  margin-right: 10px;
+}
+
+.nav-links {
+  margin-left: auto;
+  display: flex;
+}
+.nav-link-margin {
+  margin: 0 5px;
+}
+.left {
+  margin-left: 0;
+  margin-right: auto;
+  display: flex;
+}
+.left-flex {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+.right-flex {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+.place-order-container {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  gap: 20px;
+}
+.place-order-bottom {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+.product-listing {
+  max-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.filter {
+  padding: 20px 0;
+  display: flex;
+  max-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
+  justify-content: space-between;
+}
+.product-listing-inner {
+  grid-gap: 15px;
+  display: grid;
+  gap: 15px;
+  max-width: 1000px;
+  padding: 0;
+  position: relative;
+}
+.product-card {
+  margin: 20px 0;
+  padding: 10px;
+  font-weight: 700;
+}
+.card-category {
+  color: rgba(0, 0, 0, 0.4);
+}
+.card-price {
+  color: black;
+}
+.two {
+  -webkit-transform: translateY(10px);
+  transform: translateY(10px);
+  -webkit-transition: transform 0.2s ease 0s;
+  transition: transform 0.2s ease 0s;
+}
+.one:hover .two {
+  -webkit-transform: translateY(0px);
+  transform: translateY(0px);
+}
+
+.card-image {
+  width: 200px;
+  height: 200px;
+}
+.product-detail-image-outer {
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.product-detail-image {
+  max-width: 400px;
+}
+.teal-tag {
+  background-color: #00cc99;
+  width: 95px;
+  height: 38px;
+  -webkit-border-radius: 3px 4px 4px 3px;
+  -moz-border-radius: 3px 4px 4px 3px;
+  border-radius: 3px 4px 4px 3px;
+  border-left: 1px solid #00cc99;
+
+  /* This makes room for the triangle */
+  margin-left: 19px;
+  position: relative;
+  color: white;
+  font-size: 22px;
+  line-height: 38px;
+
+  padding: 0 10px 0 10px;
+}
+/* Makes the triangle */
+.teal-tag:before {
+  content: "";
+  position: absolute;
+  display: block;
+  left: -19px;
+  width: 0;
+  height: 0;
+  border-top: 19px solid transparent;
+  border-bottom: 19px solid transparent;
+  border-right: 19px solid #00cc99;
+}
+/* Makes the circle */
+.teal-tag:after {
+  content: "";
+  background-color: white;
+  border-radius: 50%;
+  width: 4px;
+  height: 4px;
+  display: block;
+  position: absolute;
+  left: -9px;
+  top: 17px;
+}
+
+.col {
+  flex: 1;
+  border: 1px solid #888;
+  border-radius: 4px;
+}
+.flex-grid-thirds {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+@media (max-width: 600px) {
+  .flex-grid-thirds {
+    display: block;
+  }
+}
+
+footer {
+  height: 50px;
+  background-color: #f5f5f5 !important;
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+}
+.footer {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.center {
+  text-align: center;
+}
+
+.custom-button {
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+  text-align: center;
+  display: inline-block;
+  font-size: 16px;
+  transition: 0.3s;
+  border-radius: 10px;
+}
+
+.custom-button:hover {
+  opacity: 0.8;
+}
+
+.custom-button-md {
+  font-size: 16px;
+  padding: 10px 20px;
+}
+
+.custom-button-sm {
+  font-size: 12px;
+  padding: 5px 10px;
+}
+
+.custom-button-lg {
+  font-size: 20px;
+  padding: 15px 30px;
+}
+
+.custom-button-primary {
+  background-color: #00b371;
+  color: white;
+}
+
+.custom-button-secondary {
+  background-color: #6c757d;
+  color: white;
+}
