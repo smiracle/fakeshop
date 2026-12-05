@@ -99,9 +99,19 @@ app.delete("/api/orders/:id", async (req, res) => {
 });
 
 const buildPath = path.join(__dirname, "build");
+const indexPath = path.join(buildPath, "index.html");
+const fs = require("fs");
+
+if (!fs.existsSync(indexPath)) {
+  console.error(
+    `Missing ${indexPath}. Set Render Build Command to: npm install && npm run build`
+  );
+  process.exit(1);
+}
+
 app.use(express.static(buildPath));
 app.get("*", (req, res) => {
-  res.sendFile(path.join(buildPath, "index.html"));
+  res.sendFile(indexPath);
 });
 
 const port = process.env.PORT || 5000;

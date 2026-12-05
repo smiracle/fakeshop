@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: fakeshop
+    runtime: node
+    plan: free
+    buildCommand: npm run render-build
+    startCommand: node server.js
+    envVars:
+      - key: DB
+        sync: false

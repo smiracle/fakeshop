@@ -26,7 +26,8 @@
     "start": "node server.js",
     "start:dev": "concurrently \"node server.js\" \"react-scripts start\"",
     "start:prod": "npm run build && node server.js",
-    "build": "react-scripts build"
+    "build": "react-scripts build",
+    "render-build": "npm install && npm run build"
   },
   "eslintConfig": {
     "extends": [
