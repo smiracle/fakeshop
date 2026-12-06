@@ -1,3 +1,4 @@
+const path = require("path");
 const express = require("express");
 const mongoose = require("mongoose");
 const shortid = require("shortid");
@@ -10,6 +11,8 @@ if (!process.env.DB) {
   console.error("The DB environment variable is not defined.");
   process.exit(1);
 }
+
+mongoose.set("strictQuery", true);
 
 // "mongodb://127.0.0.1/stevens-fake-shop-db"
 mongoose
@@ -93,6 +96,12 @@ app.get("/api/orders", async (req, res) => {
 app.delete("/api/orders/:id", async (req, res) => {
   const order = await Order.findByIdAndDelete(req.params.id);
   res.send(order);
+});
+
+const buildPath = path.join(__dirname, "build");
+app.use(express.static(buildPath));
+app.get("*", (req, res) => {
+  res.sendFile(path.join(buildPath, "index.html"));
 });
 
 const port = process.env.PORT || 5000;

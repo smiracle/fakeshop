@@ -1,7 +1,8 @@
 import { ActionTypes } from "../constants/actionTypes";
+import apiBase from "../../config";
 
 export const createOrder = (order) => (dispatch) => {
-  fetch(`${process.env.REACT_APP_API || "http://localhost:5000"}/api/orders`, {
+  fetch(`${apiBase}/api/orders`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -21,7 +22,7 @@ export const clearOrder = () => (dispatch) => {
 };
 
 export const fetchOrders = () => (dispatch) => {
-  fetch(`${process.env.REACT_APP_API || "http://localhost:5000"}/api/orders`)
+  fetch(`${apiBase}/api/orders`)
     .then((res) => res.json())
     .then((data) => {
       dispatch({ type: ActionTypes.FETCH_ORDERS, payload: data });

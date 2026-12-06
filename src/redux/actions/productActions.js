@@ -1,7 +1,8 @@
 import { ActionTypes } from "../constants/actionTypes";
+import apiBase from "../../config";
 
 export const fetchProducts = () => async (dispatch) => {
-  const res = await fetch(`${process.env.REACT_APP_API || "http://localhost:5000"}/api/products`).catch(console.error);
+  const res = await fetch(`${apiBase}/api/products`).catch(console.error);
   const data = await res.json();
   dispatch({
     type: ActionTypes.FETCH_PRODUCTS,
