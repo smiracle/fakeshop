@@ -1,29 +1,111 @@
 # Steven's Fake Shop
 
-### How to Use
-To use the app simply browse here to https://fakeshop-3fbn.onrender.com/
+Full-stack demo storefront for browsing products, managing a cart, and placing orders. The Express API and React UI are served together as one app; product and order data live in MongoDB Atlas.
 
-The responsive user interface will allow you to browse and sort a small list of retail products, add items to a shopping cart, and use the checkout UI to place an order.
-There is also a visible orders listing that stays persistent since the data is stored externally by MongoDB.
+<!-- Add a screenshot after deploy, e.g.:
+![Fake Shop home page](docs/fakeshop-screenshot.png)
+-->
 
-### Tech Used
-This app relies on Express JS to host an API server for product and order data. The data is stored in a Mongo database hosted
-by Mongo Atlas. The front-end consists of React and Redux for state data manipulation and asyncronous API calls to the
-server.
+**Live demo:** [https://fakeshop-3fbn.onrender.com/](https://fakeshop-3fbn.onrender.com/)
 
-### Local Setup
+## What it does
 
-A .env file with two values, DB and REACT_APP_API need to be set to the mongodb instance and the base url of the app,
-respectively.
+- Browse and filter a product catalog
+- Add items to a shopping cart (Redux client state)
+- Submit orders with customer details
+- View saved orders via the API-backed UI (persisted in MongoDB)
+- REST endpoints for products and orders (`/api/products`, `/api/orders`)
 
-### Running locally
+## Stack
 
-##### Run the products and orders API locally with
+| Layer | Technology |
+| --- | --- |
+| Frontend | React 18, Redux + Redux Thunk, React Router |
+| Backend | Node.js, Express |
+| Data | MongoDB Atlas via Mongoose |
+| Hosting | Render Web Service (single process serves API + `build/`) |
+| Config | `render.yaml`, environment variables (`DB`, optional `REACT_APP_API`) |
+
+## How to run locally
+
+### Prerequisites
+
+- Node.js 18+ (or current LTS)
+- A MongoDB Atlas cluster (or local MongoDB) and connection string
+
+### 1. Install dependencies
+
+```bash
+npm install
 ```
-npm run server
+
+### 2. Configure environment
+
+Create a `.env` in the project root (do not commit secrets):
+
+```env
+DB=mongodb+srv://USER:PASSWORD@CLUSTER/DB_NAME?retryWrites=true&w=majority
 ```
 
-### Run the app locally with
+Optional:
+
+```env
+# Only needed if the React app talks to a different API host than this server
+REACT_APP_API=http://localhost:5000
+PORT=5000
 ```
+
+In development, if `REACT_APP_API` is unset, the client defaults to `http://localhost:5000`. In production builds it defaults to same-origin (`""`), which matches the Express static + API setup.
+
+### 3. Run
+
+**API + React together (recommended for local UI work):**
+
+```bash
+npm run start:dev
+```
+
+- API: `http://localhost:5000`
+- React (CRA): usually `http://localhost:3000`
+
+**Production-style (build UI, then one Node process):**
+
+```bash
+npm run start:prod
+```
+
+Or separately:
+
+```bash
+npm run build
 npm start
 ```
+
+`npm start` runs `node server.js` and expects `build/index.html` to exist.
+
+## API overview
+
+| Method | Path | Description |
+| --- | --- | --- |
+| `GET` | `/api/products` | List products |
+| `POST` | `/api/products` | Create a product |
+| `DELETE` | `/api/products/:id` | Delete a product |
+| `GET` | `/api/orders` | List orders |
+| `POST` | `/api/orders` | Create an order |
+| `DELETE` | `/api/orders/:id` | Delete an order |
+
+## Project layout
+
+- `server.js` — Express API, MongoDB models, static hosting of `build/`
+- `src/` — React app (components, Redux store/actions)
+- `public/` — CRA static assets
+- `render.yaml` — Render service definition
+
+## Notes for Render
+
+- Build command: `npm run render-build` (or `npm install && npm run build`)
+- Start command: `node server.js`
+- Set `DB` to your Atlas connection string in the Render dashboard
+- Atlas Network Access must allow Render (often `0.0.0.0/0` for free-tier demos)
+- Free-tier services spin down when idle; the first request after sleep can be slow
+- If the UI was built with a baked-in `REACT_APP_API`, rebuild after changing that value
